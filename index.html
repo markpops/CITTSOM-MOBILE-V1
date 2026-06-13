@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1118" />
+<title>CITTSOM - Click/Tick Tinnitus Sound Matcher V-M&amp;M02</title>
+<style>
+  :root{
+    --bg:#0b1118;
+    --bg2:#101a25;
+    --panel:#16212d;
+    --panel2:#1e2b3a;
+    --panel3:#0f1721;
+    --text:#f4f8fc;
+    --muted:#aab8c7;
+    --soft:#d4deea;
+    --accent:#7cc4ff;
+    --accent2:#a6e3ff;
+    --ok:#7ee787;
+    --warn:#ffd166;
+    --danger:#ff7777;
+    --border:#334253;
+    --shadow:rgba(0,0,0,.38);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(124,196,255,.20), transparent 28%),
+      radial-gradient(circle at top right, rgba(126,231,135,.10), transparent 32%),
+      linear-gradient(180deg,#0e1721 0%,var(--bg) 48%,#070a0f 100%);
+  }
+  header{
+    padding:26px 16px 12px;
+    text-align:center;
+  }
+  .brand{
+    font-weight:900;
+    letter-spacing:4px;
+    color:var(--accent2);
+    font-size:clamp(28px,6vw,54px);
+    line-height:1;
+    margin:0 0 6px;
+  }
+  h1{
+    margin:0;
+    font-size:clamp(22px,3.6vw,40px);
+    letter-spacing:.2px;
+  }
+  .version{
+    margin:8px 0 0;
+    color:var(--soft);
+    font-weight:750;
+    font-size:15px;
+  }
+  .subtitle{
+    margin:10px auto 0;
+    max-width:980px;
+    color:var(--muted);
+    line-height:1.55;
+    font-size:15px;
+  }
+  main{
+    width:min(1280px,96vw);
+    margin:18px auto 44px;
+    display:grid;
+    grid-template-columns:410px 1fr;
+    gap:18px;
+  }
+  .panel{
+    background:rgba(22,33,45,.95);
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 18px 48px var(--shadow);
+    padding:18px;
+  }
+  .panel h2{
+    margin:0 0 12px;
+    font-size:20px;
+    letter-spacing:.15px;
+  }
+  .panel h3{
+    margin:18px 0 10px;
+    font-size:16px;
+    color:var(--accent2);
+  }
+  .pillrow{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-top:14px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    border:1px solid var(--border);
+    background:rgba(22,33,45,.7);
+    color:var(--soft);
+    border-radius:999px;
+    padding:8px 12px;
+    font-size:13px;
+    font-weight:750;
+  }
+  label{
+    display:block;
+    margin:14px 0 7px;
+    color:var(--text);
+    font-size:13px;
+    font-weight:850;
+  }
+  input,select,textarea,button{font:inherit}
+  select,textarea,input[type="text"],input[type="number"],input[type="date"],input[type="tel"],input[type="email"]{
+    width:100%;
+    background:var(--panel2);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:10px 11px;
+    outline:none;
+    font-size:14px;
+  }
+  select:focus,textarea:focus,input:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(124,196,255,.12);
+  }
+  textarea{
+    min-height:130px;
+    resize:vertical;
+    line-height:1.45;
+  }
+  input[type="range"]{
+    width:100%;
+    accent-color:var(--accent);
+    min-height:32px;
+  }
+  input[type="checkbox"]{accent-color:var(--accent); transform:translateY(1px)}
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 12px;
+  }
+  .wide{grid-column:1/-1}
+  .row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:space-between;
+  }
+  .value{
+    min-width:92px;
+    text-align:right;
+    color:var(--accent2);
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+  }
+  .note{
+    color:var(--muted);
+    line-height:1.5;
+    font-size:13px;
+    margin:10px 0 0;
+  }
+  .safety{
+    margin:12px 0 16px;
+    padding:14px;
+    border:1px solid rgba(255,209,102,.45);
+    background:rgba(255,209,102,.08);
+    border-radius:16px;
+    color:#fff5d2;
+    line-height:1.48;
+    font-size:13px;
+  }
+  .safety strong{color:#ffe08a}
+  .consent{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--panel3);
+    margin-top:12px;
+    color:var(--soft);
+    line-height:1.4;
+    font-size:13px;
+  }
+  .protocol{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin:10px 0 0;
+  }
+  .step{
+    background:var(--panel3);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:11px 12px;
+    line-height:1.42;
+    color:var(--soft);
+    font-size:13px;
+  }
+  .step b{
+    color:var(--accent2);
+  }
+  .redflag-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin-top:8px;
+  }
+  .checkline{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:10px;
+    background:var(--panel3);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--soft);
+    font-size:13px;
+    line-height:1.35;
+  }
+  .pattern-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:8px;
+  }
+  .pattern-btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    text-align:left;
+    background:#111a25;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:12px;
+    cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .pattern-btn:hover{background:#1a2634;border-color:var(--accent)}
+  .pattern-btn.active{
+    background:rgba(124,196,255,.18);
+    border-color:var(--accent);
+    box-shadow:0 0 0 2px rgba(124,196,255,.14) inset;
+  }
+  .pattern-icon{
+    width:42px;height:42px;border-radius:13px;
+    display:grid;place-items:center;
+    flex:0 0 auto;
+    background:#081019;
+    color:var(--accent2);
+    font-size:22px;
+    font-weight:900;
+  }
+  .pattern-text{flex:1;min-width:0}
+  .pattern-text strong{display:block;font-size:14px;margin-bottom:3px}
+  .pattern-text span{display:block;color:var(--muted);font-size:12px;line-height:1.35;font-weight:700}
+  .play-hint{
+    margin-left:auto;
+    align-self:center;
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:96px;
+    padding:7px 9px;
+    border-radius:999px;
+    border:1px solid rgba(124,196,255,.45);
+    background:rgba(124,196,255,.13);
+    color:var(--accent2);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.25px;
+    text-transform:uppercase;
+  }
+  .pattern-btn.active .play-hint{background:rgba(126,231,135,.16);border-color:rgba(126,231,135,.5);color:var(--ok)}
+  .sound-direct-note{
+    margin:8px 0 12px;
+    padding:12px;
+    border-radius:14px;
+    background:rgba(124,196,255,.10);
+    border:1px solid rgba(124,196,255,.28);
+    color:var(--soft);
+    font-size:13px;
+    line-height:1.45;
+  }
+  .sound-direct-note b{color:var(--accent2)}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  .toolbar{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:14px 0;
+  }
+  button{
+    border:0;
+    border-radius:13px;
+    padding:13px 12px;
+    font-size:14px;
+    font-weight:900;
+    cursor:pointer;
+    color:#06101b;
+    background:var(--accent);
+    min-height:44px;
+  }
+  button:active{transform:translateY(1px)}
+  button.stop{background:var(--danger);color:#fff}
+  button.secondary{background:#d5deea;color:#111821}
+  button.whatsapp{background:#25d366;color:#06101b}
+  button.imessage{background:#34c759;color:#06101b}
+  button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+  .status{
+    margin-top:10px;
+    padding:12px;
+    background:#0f1721;
+    border:1px solid var(--border);
+    border-radius:13px;
+    color:var(--muted);
+    line-height:1.45;
+    font-size:13px;
+  }
+  .status strong{color:var(--ok)}
+  .status .warn{color:var(--warn)}
+  .status .danger{color:var(--danger)}
+  .viz-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .small{font-size:13px;color:var(--muted)}
+  canvas{
+    width:100%;
+    height:300px;
+    display:block;
+    border:1px solid var(--border);
+    background:#05090e;
+    border-radius:17px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:14px 0;
+  }
+  .card{
+    background:#0f1721;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:12px;
+    min-height:84px;
+  }
+  .card .k{color:var(--muted);font-size:12px;margin-bottom:8px;font-weight:750}
+  .card .v{font-size:17px;font-weight:900;word-break:break-word}
+  .card.flag .v{color:var(--warn)}
+  .reportbox{
+    min-height:310px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:12.5px;
+    white-space:pre-wrap;
+  }
+  .share-buttons{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin-top:10px;
+  }
+  .footer-note{
+    width:min(1180px,96vw);
+    margin:0 auto 34px;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+    line-height:1.45;
+  }
+  @media(max-width:1050px){
+    main{grid-template-columns:1fr}
+    .cards{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:650px){
+    header{padding-top:20px}
+    main{width:94vw;margin-top:12px}
+    .grid2,.toolbar,.share-buttons,.cards{grid-template-columns:1fr}
+    canvas{height:250px}
+    .panel{padding:15px;border-radius:18px}
+    .brand{letter-spacing:2.5px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">CITTSOM</p>
+  <h1>Click/Tick Tinnitus Sound Matcher</h1>
+  <p class="version">V-M&amp;M02 Scientific</p>
+  <p class="subtitle">Patient-facing psychoacoustic matching prototype for clicking, ticking, tapping, flutter-like, and pulse-like tinnitus perceptions. The tool standardizes patient description and produces a clinician-readable report; it does not diagnose or replace audiological/medical assessment.</p>
+  <div class="pillrow">
+    <span class="pill">Psychoacoustic matching</span>
+    <span class="pill">Rate / pitch / envelope / laterality</span>
+    <span class="pill">Red-flag screening</span>
+    <span class="pill">Structured clinical report</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="patientSection">
+    <h2 id="patientSection">1. Patient &amp; Clinical Context</h2>
+    <div class="safety">
+      <strong>Safety first:</strong> begin at very low loudness, preferably with clinical supervision. The loudness value in this browser tool is a relative output setting, not calibrated dB SPL, dB HL, or hearing threshold. Stop immediately if the sound is uncomfortable.
+    </div>
+    <div class="grid2">
+      <div>
+        <label for="patientInitials">Patient initials / name</label>
+        <input id="patientInitials" type="text" autocomplete="off" placeholder="e.g., A.B. or patient name" />
+      </div>
+      <div>
+        <label for="patientAge">Age</label>
+        <input id="patientAge" type="number" min="1" max="120" inputmode="numeric" placeholder="Age" />
+      </div>
+      <div>
+        <label for="patientSex">Sex</label>
+        <select id="patientSex">
+          <option value="">Select</option>
+          <option>Female</option><option>Male</option><option>Prefer not to say</option>
+        </select>
+      </div>
+      <div>
+        <label for="patientContact">Phone / contact</label>
+        <input id="patientContact" type="tel" placeholder="Optional" />
+      </div>
+      <div>
+        <label for="onsetDate">Approximate onset date</label>
+        <input id="onsetDate" type="date" />
+      </div>
+      <div>
+        <label for="durationText">Duration</label>
+        <input id="durationText" type="text" placeholder="e.g., 3 weeks, 6 months" />
+      </div>
+      <div>
+        <label for="affectedSide">Perceived side</label>
+        <select id="affectedSide">
+          <option value="Not provided">Select</option>
+          <option>Mostly left ear</option>
+          <option>Mostly right ear</option>
+          <option>Both ears equally</option>
+          <option>Center of head</option>
+          <option>Variable / changes sides</option>
+        </select>
+      </div>
+      <div>
+        <label for="tinnitusCourse">Course</label>
+        <select id="tinnitusCourse">
+          <option value="Not provided">Select</option>
+          <option>Constant</option>
+          <option>Intermittent</option>
+          <option>Worse at night / quiet environments</option>
+          <option>Fluctuating during the day</option>
+          <option>Triggered by jaw/neck movement</option>
+        </select>
+      </div>
+      <div>
+        <label for="pulseSync">Pulse-synchronous?</label>
+        <select id="pulseSync">
+          <option value="Not provided">Select</option>
+          <option>Yes, seems synchronized with heartbeat</option>
+          <option>No, not synchronized with heartbeat</option>
+          <option>Unsure</option>
+        </select>
+      </div>
+      <div>
+        <label for="deviceUsed">Listening device</label>
+        <select id="deviceUsed">
+          <option value="Not provided">Select</option>
+          <option>Headphones</option>
+          <option>Earbuds</option>
+          <option>Phone speaker</option>
+          <option>Computer speaker</option>
+          <option>Clinical headphones</option>
+        </select>
+      </div>
+      <div>
+        <label for="loudnessVAS">Perceived tinnitus loudness VAS</label>
+        <div class="row"><input id="loudnessVAS" type="range" min="0" max="10" step="1" value="5" /><span id="loudnessVASVal" class="value">5 / 10</span></div>
+      </div>
+      <div>
+        <label for="annoyanceVAS">Annoyance / distress VAS</label>
+        <div class="row"><input id="annoyanceVAS" type="range" min="0" max="10" step="1" value="5" /><span id="annoyanceVASVal" class="value">5 / 10</span></div>
+      </div>
+      <div class="wide">
+        <label for="associatedSymptoms">Associated symptoms, triggers, or clinical notes</label>
+        <textarea id="associatedSymptoms" placeholder="e.g., hearing loss, dizziness, ear fullness, ear pain, jaw movement, stress, noise exposure, medication change, infection, sleep impact"></textarea>
+      </div>
+    </div>
+
+    <h3>Red-flag screening before sound matching</h3>
+    <p class="note">Mark any feature reported by the patient. This section does not diagnose; it only makes the report safer and more clinically readable.</p>
+    <div class="redflag-grid" id="redFlagBox">
+      <label class="checkline"><input type="checkbox" class="redflag" value="Sudden or rapidly worsening hearing loss" /> Sudden or rapidly worsening hearing loss</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Unilateral or clearly asymmetric tinnitus" /> Unilateral or clearly asymmetric tinnitus</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Pulse-synchronous tinnitus" /> Pulse-synchronous tinnitus</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Significant vertigo or imbalance" /> Significant vertigo or imbalance</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Ear pain, discharge, infection signs, or pressure" /> Ear pain, discharge, infection signs, or pressure</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Neurological symptoms such as facial weakness, severe headache, ataxia, or visual symptoms" /> Neurological symptoms such as facial weakness, severe headache, ataxia, or visual symptoms</label>
+      <label class="checkline"><input type="checkbox" class="redflag" value="Recent head/neck trauma" /> Recent head/neck trauma</label>
+    </div>
+
+    <div class="status" style="margin-top:14px">Safety note: Start at a low device volume. The patient can stop playback at any moment. This browser output is not calibrated as an audiometer.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="soundSection">
+    <h2 id="soundSection">2. Click Sound Selection</h2>
+    <div class="sound-direct-note"><b>Click to Play:</b> Tap or click any sound card below to start that sound in a continuous loop. It will keep playing until <b>Stop</b> is pressed. Use <b>Start Sound</b> for the currently selected pattern.</div>
+
+    <label for="pattern">Click Pattern</label>
+    <select id="pattern" class="sr-only" aria-label="Selected click pattern">
+      <option value="regular">Regular Tick</option>
+      <option value="irregular">Irregular Click</option>
+      <option value="double">Double Click</option>
+      <option value="flutter">Muscle Flutter-like Click</option>
+      <option value="pulsatile">Pulse-like / Pulsatile Click</option>
+    </select>
+    <div class="pattern-grid" role="group" aria-label="Click pattern buttons">
+      <button type="button" class="pattern-btn active" data-pattern="regular"><span class="pattern-icon">▮</span><span class="pattern-text"><strong>Regular Tick</strong><span>Clock-like, steady, evenly spaced clicks.</span></span><span class="play-hint">Click to Play / Loop</span></button>
+      <button type="button" class="pattern-btn" data-pattern="irregular"><span class="pattern-icon">⋯</span><span class="pattern-text"><strong>Irregular Click</strong><span>Uneven clicking with temporal jitter.</span></span><span class="play-hint">Click to Play / Loop</span></button>
+      <button type="button" class="pattern-btn" data-pattern="double"><span class="pattern-icon">▮▮</span><span class="pattern-text"><strong>Double Click</strong><span>Two closely spaced clicks heard as one pair.</span></span><span class="play-hint">Click to Play / Loop</span></button>
+      <button type="button" class="pattern-btn" data-pattern="flutter"><span class="pattern-icon">≈</span><span class="pattern-text"><strong>Flutter-like Click</strong><span>Short bursts that resemble muscle flutter/twitching.</span></span><span class="play-hint">Click to Play / Loop</span></button>
+      <button type="button" class="pattern-btn" data-pattern="pulsatile"><span class="pattern-icon">♥</span><span class="pattern-text"><strong>Pulse-like Click</strong><span>Lub-dub or heartbeat-like amplitude pattern.</span></span><span class="play-hint">Click to Play / Loop</span></button>
+    </div>
+
+    <label for="rate">Click Rate</label>
+    <div class="row"><input id="rate" type="range" min="0.4" max="14" step="0.1" value="3" /><span id="rateVal" class="value">3.0 /s</span></div>
+
+    <label for="pitch">Dominant Spectral Center / Pitch</label>
+    <div class="row"><input id="pitch" type="range" min="125" max="8000" step="5" value="1800" /><span id="pitchVal" class="value">1800 Hz</span></div>
+
+    <label for="sharpness">Envelope Decay / Click Sharpness</label>
+    <div class="row"><input id="sharpness" type="range" min="3" max="120" step="1" value="18" /><span id="sharpnessVal" class="value">18 ms</span></div>
+
+    <label for="volume">Relative Output Loudness</label>
+    <div class="row"><input id="volume" type="range" min="0" max="70" step="1" value="28" /><span id="volumeVal" class="value">28%</span></div>
+
+    <label for="regularity">Temporal Irregularity / Jitter</label>
+    <div class="row"><input id="regularity" type="range" min="0" max="100" step="1" value="20" /><span id="regularityVal" class="value">20%</span></div>
+
+    <label for="brightness">Spectral Brightness / Bandwidth</label>
+    <div class="row"><input id="brightness" type="range" min="0" max="100" step="1" value="55" /><span id="brightnessVal" class="value">55%</span></div>
+
+    <label for="pan">Stereo Position / Laterality Simulation</label>
+    <div class="row"><input id="pan" type="range" min="-1" max="1" step="0.01" value="0" /><span id="panVal" class="value">Center</span></div>
+
+    <div class="toolbar">
+      <button id="startBtn" type="button">Start Sound</button>
+      <button id="stopBtn" class="stop" type="button">Stop</button>
+      <button id="testBtn" class="secondary" type="button">Single Test Click</button>
+      <button id="reportBtn" class="secondary" type="button">Generate Report</button>
+    </div>
+    <div class="status" id="status">Status: <strong>Ready</strong><br />Tap any Click to Play card to start a continuous loop. Press Stop to end playback. On iPhone/iPad, keep the device volume up and make sure silent mode is off if the speaker is used.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="vizSection">
+    <div class="viz-title">
+      <h2 id="vizSection">3. Live Psychoacoustic Visualizer</h2>
+      <span class="small">Timing, envelope, and approximate spectral center</span>
+    </div>
+    <canvas id="scope" width="980" height="330" aria-label="Live visualization of click timing and envelope"></canvas>
+    <div class="cards">
+      <div class="card"><div class="k">Current Pattern</div><div class="v" id="cardPattern">Regular Tick</div></div>
+      <div class="card"><div class="k">Approx. Interval</div><div class="v" id="cardInterval">333 ms</div></div>
+      <div class="card"><div class="k">Descriptor</div><div class="v" id="cardDesc">clock-like</div></div>
+      <div class="card flag"><div class="k">Referral Flag</div><div class="v" id="cardFlag">None marked</div></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="reportSection">
+    <h2 id="reportSection">4. Structured Matcher Report</h2>
+    <p class="note">The report separates measured browser settings from patient-reported VAS values and referral flags. It can be copied, printed, downloaded, or sent from the device.</p>
+    <label for="report">Report text</label>
+    <textarea id="report" class="reportbox" readonly placeholder="Press Generate Report to create a clinician-readable report."></textarea>
+    <div class="share-buttons">
+      <button id="copyReportBtn" class="secondary">Copy</button>
+      <button id="downloadReportBtn" class="secondary">Download .txt</button>
+      <button id="printReportBtn" class="secondary">Print</button>
+      <button id="whatsappBtn" class="whatsapp">WhatsApp</button>
+      <button id="imessageBtn" class="imessage">iMessage/SMS</button>
+    </div>
+  </section>
+</main>
+
+<p class="footer-note">CITTSOM - Click/Tick Tinnitus Sound Matcher V-M&amp;M02 Scientific is an investigational patient-description and sound-matching prototype. It is not a calibrated audiometer, medical device, diagnostic instrument, or emergency triage system. No patient data are transmitted by this standalone HTML file unless the user intentionally shares the generated report.</p>
+
+<script>
+(function(){
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const ids = {
+    pattern: $("pattern"), rate: $("rate"), pitch: $("pitch"), sharpness: $("sharpness"), volume: $("volume"), regularity: $("regularity"), brightness: $("brightness"), pan: $("pan"),
+    rateVal: $("rateVal"), pitchVal: $("pitchVal"), sharpnessVal: $("sharpnessVal"), volumeVal: $("volumeVal"), regularityVal: $("regularityVal"), brightnessVal: $("brightnessVal"), panVal: $("panVal"),
+    loudnessVAS: $("loudnessVAS"), annoyanceVAS: $("annoyanceVAS"), loudnessVASVal: $("loudnessVASVal"), annoyanceVASVal: $("annoyanceVASVal"),
+    patientInitials: $("patientInitials"), patientAge: $("patientAge"), patientSex: $("patientSex"), patientContact: $("patientContact"), onsetDate: $("onsetDate"), durationText: $("durationText"), affectedSide: $("affectedSide"), tinnitusCourse: $("tinnitusCourse"), pulseSync: $("pulseSync"), deviceUsed: $("deviceUsed"), associatedSymptoms: $("associatedSymptoms"),
+    status: $("status"), report: $("report"), scope: $("scope"), cardPattern: $("cardPattern"), cardInterval: $("cardInterval"), cardDesc: $("cardDesc"), cardFlag: $("cardFlag"),
+    startBtn: $("startBtn"), stopBtn: $("stopBtn"), testBtn: $("testBtn"), reportBtn: $("reportBtn"), copyReportBtn: $("copyReportBtn"), downloadReportBtn: $("downloadReportBtn"), printReportBtn: $("printReportBtn"), whatsappBtn: $("whatsappBtn"), imessageBtn: $("imessageBtn")
+  };
+
+  const patternLabels = { regular:"Regular Tick", irregular:"Irregular Click", double:"Double Click", flutter:"Flutter-like Click", pulsatile:"Pulse-like / Pulsatile Click" };
+  const descriptions = { regular:"clock-like, evenly spaced", irregular:"uneven, temporally jittered", double:"paired clicks", flutter:"brief rapid flutter burst", pulsatile:"heartbeat-like paired pulse" };
+  const temporalClass = { regular:"periodic single impulse train", irregular:"aperiodic impulse train with jitter", double:"paired impulse train", flutter:"short clustered burst train", pulsatile:"paired amplitude-weighted pulse pattern" };
+
+  let audioCtx = null;
+  let masterGain = null;
+  let masterCompressor = null;
+  let stereoPanner = null;
+  let running = false;
+  let playToken = 0;
+  let nextTimer = null;
+  let liveTimer = null;
+  let activeNodes = new Set();
+  let visualEvents = [];
+  let lastTap = 0;
+  let noiseBuffer = null;
+
+  function valOrNotProvided(v){
+    const s = String(v || "").trim();
+    return s ? s : "Not provided";
+  }
+
+  function setStatus(kind, text){
+    const label = kind === "danger" ? "<span class='danger'>Alert</span>" : kind === "warn" ? "<span class='warn'>Notice</span>" : "<strong>" + kind + "</strong>";
+    ids.status.innerHTML = "Status: " + label + "<br />" + text;
+  }
+
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function ensureAudioContext(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){
+      setStatus("danger", "This browser does not support Web Audio API. Please use Safari/Chrome on iPhone or Android.");
+      return null;
+    }
+    if(!audioCtx){
+      try{ audioCtx = new AC({latencyHint:"interactive"}); }
+      catch(e){ audioCtx = new AC(); }
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = clamp(Number(ids.volume.value) / 100, 0.001, 1);
+
+      masterCompressor = audioCtx.createDynamicsCompressor();
+      masterCompressor.threshold.value = -10;
+      masterCompressor.knee.value = 18;
+      masterCompressor.ratio.value = 8;
+      masterCompressor.attack.value = 0.003;
+      masterCompressor.release.value = 0.12;
+
+      if(audioCtx.createStereoPanner){
+        stereoPanner = audioCtx.createStereoPanner();
+        stereoPanner.pan.value = Number(ids.pan.value);
+        masterGain.connect(stereoPanner);
+        stereoPanner.connect(masterCompressor);
+      } else {
+        stereoPanner = null;
+        masterGain.connect(masterCompressor);
+      }
+      masterCompressor.connect(audioCtx.destination);
+      buildNoiseBuffer();
+    }
+    return audioCtx;
+  }
+
+  function buildNoiseBuffer(){
+    if(!audioCtx) return;
+    const len = Math.max(2048, Math.floor(audioCtx.sampleRate * 0.12));
+    noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const d = noiseBuffer.getChannelData(0);
+    for(let i=0;i<len;i++){
+      const env = Math.pow(1 - i / len, 3.5);
+      d[i] = (Math.random()*2 - 1) * env;
+    }
+  }
+
+  function setLiveAudioValues(){
+    if(!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    const target = clamp(Number(ids.volume.value) / 100, 0.001, 1);
+    try{ masterGain.gain.cancelScheduledValues(now); masterGain.gain.setTargetAtTime(target, now, 0.012); }
+    catch(e){ masterGain.gain.value = target; }
+    if(stereoPanner){
+      try{ stereoPanner.pan.setTargetAtTime(Number(ids.pan.value), now, 0.01); }
+      catch(e){ stereoPanner.pan.value = Number(ids.pan.value); }
+    }
+  }
+
+  function trackNode(node){
+    activeNodes.add(node);
+    const cleanup = () => {
+      activeNodes.delete(node);
+      try{ node.disconnect(); }catch(e){}
+    };
+    try{ node.addEventListener("ended", cleanup, {once:true}); }catch(e){}
+    return node;
+  }
+
+  function stopAll(updateStatus){
+    playToken += 1;
+    running = false;
+    if(nextTimer){ clearTimeout(nextTimer); nextTimer = null; }
+    if(liveTimer){ clearInterval(liveTimer); liveTimer = null; }
+
+    activeNodes.forEach(node => {
+      try{ node.onended = null; }catch(e){}
+      try{ if(typeof node.stop === "function") node.stop(0); }catch(e){}
+      try{ node.disconnect(); }catch(e){}
+    });
+    activeNodes.clear();
+
+    // Hard mute for a few milliseconds; this kills tails from old clicks on iOS/Android.
+    if(audioCtx && masterGain){
+      const now = audioCtx.currentTime;
+      try{
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.setTargetAtTime(clamp(Number(ids.volume.value)/100,0.001,1), now + 0.035, 0.012);
+      }catch(e){ masterGain.gain.value = clamp(Number(ids.volume.value)/100,0.001,1); }
+    }
+    updatePatternButtons();
+    if(updateStatus) setStatus("Stopped", "Playback has stopped. Tap a sound card to start a new loop.");
+    return playToken;
+  }
+
+  function unlockAndRun(callback){
+    const ctx = ensureAudioContext();
+    if(!ctx) return;
+
+    // The tiny real oscillator is created inside the tap/click handler. This is the most reliable iOS unlock.
+    try{
+      const t = ctx.currentTime + 0.001;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.015, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+      const o = ctx.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(440, t);
+      o.connect(g);
+      g.connect(ctx.destination);
+      trackNode(o);
+      trackNode(g);
+      o.start(t);
+      o.stop(t + 0.045);
+    }catch(e){}
+
+    const run = () => {
+      setLiveAudioValues();
+      callback();
+    };
+
+    if(ctx.state === "suspended"){
+      const p = ctx.resume();
+      if(p && typeof p.then === "function"){
+        p.then(run).catch(() => setStatus("danger", "Audio could not start. Open from GitHub Pages/HTTPS, tap once, keep phone volume high, and make sure silent mode is off if using the speaker."));
+      } else run();
+    } else run();
+  }
+
+  function addVisualEvent(gain, pitch, sharpMs){
+    visualEvents.push({t:performance.now(), amp:gain, sharp:sharpMs, pitch:pitch, pattern:ids.pattern.value});
+    if(visualEvents.length > 120) visualEvents.shift();
+  }
+
+  function playOneClick(time, opts){
+    const ctx = ensureAudioContext();
+    if(!ctx || !masterGain) return;
+    opts = opts || {};
+    const pitch = Math.max(60, opts.pitch || Number(ids.pitch.value));
+    const brightness = clamp(opts.brightness !== undefined ? opts.brightness : Number(ids.brightness.value), 0, 100);
+    const sharpMs = Math.max(3, opts.sharpness || Number(ids.sharpness.value));
+    const sharpSec = clamp(sharpMs/1000, 0.003, 0.16);
+    const gainAmount = clamp(opts.gain || 0.78, 0.01, 1);
+    const stopAt = time + sharpSec + 0.075;
+
+    const clickGain = ctx.createGain();
+    clickGain.gain.setValueAtTime(0.0001, time);
+    clickGain.gain.exponentialRampToValueAtTime(gainAmount, time + 0.002);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, time + sharpSec);
+    clickGain.connect(masterGain);
+    trackNode(clickGain);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = brightness > 70 ? "square" : brightness > 38 ? "triangle" : "sine";
+    osc1.frequency.setValueAtTime(pitch, time);
+    const osc1Gain = ctx.createGain();
+    osc1Gain.gain.setValueAtTime(0.72, time);
+    osc1.connect(osc1Gain); osc1Gain.connect(clickGain);
+    trackNode(osc1); trackNode(osc1Gain);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(pitch * (1.55 + brightness/180), time);
+    const osc2Gain = ctx.createGain();
+    osc2Gain.gain.setValueAtTime(0.10 + brightness/190, time);
+    osc2.connect(osc2Gain); osc2Gain.connect(clickGain);
+    trackNode(osc2); trackNode(osc2Gain);
+
+    if(noiseBuffer){
+      const noise = ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(pitch, time);
+      filter.Q.setValueAtTime(3.0 + brightness/13, time);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.10 + brightness/150, time);
+      noise.connect(filter); filter.connect(ng); ng.connect(clickGain);
+      trackNode(noise); trackNode(filter); trackNode(ng);
+      noise.start(time);
+      noise.stop(stopAt);
+    }
+
+    osc1.start(time); osc2.start(time);
+    osc1.stop(stopAt); osc2.stop(stopAt);
+    addVisualEvent(gainAmount, pitch, sharpMs);
+  }
+
+  function playPatternFrame(pattern, baseTime){
+    const t = baseTime || (audioCtx.currentTime + 0.018);
+    const pitch = Number(ids.pitch.value);
+    const sharp = Number(ids.sharpness.value);
+    const bright = Number(ids.brightness.value);
+
+    if(pattern === "double"){
+      playOneClick(t, {gain:0.82});
+      playOneClick(t + 0.070, {gain:0.58, pitch:pitch*0.94});
+    } else if(pattern === "flutter"){
+      const count = 4 + Math.floor(Math.random()*3);
+      for(let i=0;i<count;i++){
+        playOneClick(t + i*(0.026 + Math.random()*0.017), {gain:0.36 + Math.random()*0.18, pitch:pitch*(0.88 + Math.random()*0.25), sharpness:Math.max(4, sharp*0.5), brightness:bright + Math.random()*12});
+      }
+    } else if(pattern === "pulsatile"){
+      playOneClick(t, {gain:0.84, pitch:pitch*0.78, sharpness:sharp*1.1});
+      playOneClick(t + 0.115, {gain:0.46, pitch:pitch*0.92, sharpness:sharp*0.9});
+    } else if(pattern === "irregular"){
+      playOneClick(t, {gain:0.80, pitch:pitch*(0.96 + Math.random()*0.08)});
+    } else {
+      playOneClick(t, {gain:0.80});
+    }
+  }
+
+  function scheduleNext(token){
+    if(!running || token !== playToken || !audioCtx) return;
+    setLiveAudioValues();
+    const pattern = ids.pattern.value;
+    const rate = Math.max(0.4, Number(ids.rate.value));
+    const jitter = Number(ids.regularity.value)/100;
+    const baseMs = 1000 / rate;
+    let delayMs = baseMs;
+
+    if(pattern === "irregular") delayMs = baseMs * (0.55 + Math.random()*(0.55 + 1.85*jitter));
+    else if(pattern === "flutter") delayMs = 340 + Math.random()*820;
+    else if(pattern === "pulsatile") delayMs = baseMs * (0.94 + (Math.random()-0.5)*0.10);
+
+    playPatternFrame(pattern, audioCtx.currentTime + 0.018);
+    nextTimer = setTimeout(() => scheduleNext(token), Math.max(35, delayMs));
+  }
+
+  function startPattern(pattern){
+    const token = stopAll(false);
+    ids.pattern.value = pattern;
+    updateLabels();
+    unlockAndRun(() => {
+      if(token !== playToken) return;
+      running = true;
+      setLiveAudioValues();
+      setStatus("Playing loop", (patternLabels[pattern] || "Selected sound") + " is now playing. Selecting another card will stop the previous sound completely and start the new one.");
+      playPatternFrame(pattern, audioCtx.currentTime + 0.025);
+      nextTimer = setTimeout(() => scheduleNext(token), 150);
+      updatePatternButtons();
+    });
+  }
+
+  function start(){ startPattern(ids.pattern.value); }
+  function stop(update=true){ stopAll(update); }
+
+  function singleTestClick(){
+    const token = stopAll(false);
+    unlockAndRun(() => {
+      if(token !== playToken) return;
+      playOneClick(audioCtx.currentTime + 0.025, {gain:0.95, sharpness:Math.max(18, Number(ids.sharpness.value))});
+      setStatus("Ready", "Single test click played. If no sound was heard, raise phone volume and tap a sound card again.");
+      updatePatternButtons();
+    });
+  }
+
+  function currentRedFlags(){
+    const flags = Array.from(document.querySelectorAll(".redflag:checked")).map(x => x.value);
+    if(String(ids.pulseSync.value).startsWith("Yes") && !flags.includes("Pulse-synchronous tinnitus")) flags.push("Pulse-synchronous tinnitus");
+    const side = ids.affectedSide.value;
+    if((side === "Mostly left ear" || side === "Mostly right ear") && !flags.includes("Unilateral or clearly asymmetric tinnitus")) flags.push("Unilateral or clearly asymmetric tinnitus");
+    return flags;
+  }
+
+  function updatePatternButtons(){
+    document.querySelectorAll(".pattern-btn").forEach(btn => {
+      const active = btn.dataset.pattern === ids.pattern.value;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      const hint = btn.querySelector(".play-hint");
+      if(hint) hint.textContent = active && running ? "Playing / Loop" : "Click to Play / Loop";
+    });
+  }
+
+  function updateLabels(){
+    const rate = Number(ids.rate.value);
+    ids.rateVal.textContent = rate.toFixed(1) + " /s";
+    ids.pitchVal.textContent = Math.round(Number(ids.pitch.value)) + " Hz";
+    ids.sharpnessVal.textContent = Math.round(Number(ids.sharpness.value)) + " ms";
+    ids.volumeVal.textContent = Math.round(Number(ids.volume.value)) + "%";
+    ids.regularityVal.textContent = Math.round(Number(ids.regularity.value)) + "%";
+    ids.brightnessVal.textContent = Math.round(Number(ids.brightness.value)) + "%";
+    ids.loudnessVASVal.textContent = ids.loudnessVAS.value + " / 10";
+    ids.annoyanceVASVal.textContent = ids.annoyanceVAS.value + " / 10";
+    const pan = Number(ids.pan.value);
+    ids.panVal.textContent = pan < -0.08 ? "Left " + Math.abs(pan).toFixed(2) : pan > 0.08 ? "Right " + pan.toFixed(2) : "Center";
+    ids.cardPattern.textContent = patternLabels[ids.pattern.value];
+    ids.cardInterval.textContent = Math.round(1000 / Math.max(rate, 0.1)) + " ms";
+    ids.cardDesc.textContent = descriptions[ids.pattern.value];
+    const flags = currentRedFlags();
+    ids.cardFlag.textContent = flags.length ? (flags.length + " marked") : "None marked";
+    setLiveAudioValues();
+    updatePatternButtons();
+    if(ids.report.value.trim()) generateReport(false);
+  }
+
+  function patientBlock(){
+    return `Patient information\nPatient initials / name: ${valOrNotProvided(ids.patientInitials.value)}\nAge: ${valOrNotProvided(ids.patientAge.value)}\nSex: ${valOrNotProvided(ids.patientSex.value)}\nPhone / contact: ${valOrNotProvided(ids.patientContact.value)}\nApproximate onset date: ${valOrNotProvided(ids.onsetDate.value)}\nDuration: ${valOrNotProvided(ids.durationText.value)}\nPerceived side: ${valOrNotProvided(ids.affectedSide.value)}\nCourse: ${valOrNotProvided(ids.tinnitusCourse.value)}\nPulse-synchronous: ${valOrNotProvided(ids.pulseSync.value)}\nListening device: ${valOrNotProvided(ids.deviceUsed.value)}\nPatient-rated loudness VAS: ${ids.loudnessVAS.value}/10\nAnnoyance / distress VAS: ${ids.annoyanceVAS.value}/10\nAssociated symptoms / triggers: ${valOrNotProvided(ids.associatedSymptoms.value)}`;
+  }
+  function redFlagBlock(){
+    const flags = currentRedFlags();
+    if(!flags.length) return "Referral / safety flags\nNo red-flag item was marked in this browser screening. Clinical judgement remains required.";
+    return "Referral / safety flags\nRED-FLAG ITEM(S) MARKED: " + flags.length + "\n- " + flags.join("\n- ") + "\nClinical note: marked items should be reviewed by an appropriate clinician. This report does not diagnose the cause.";
+  }
+  function soundBlock(){
+    const rate = Math.max(0.1, Number(ids.rate.value));
+    const interval = Math.round(1000 / rate);
+    return `Sound matching profile\nSelected pattern: ${patternLabels[ids.pattern.value]}\nTemporal class: ${temporalClass[ids.pattern.value]}\nClinical-style descriptor: ${descriptions[ids.pattern.value]}\nClick rate: ${rate.toFixed(1)} clicks/second\nApproximate inter-click interval: ${interval} ms\nDominant spectral center / pitch: ${Math.round(Number(ids.pitch.value))} Hz\nEnvelope decay / sharpness: ${Math.round(Number(ids.sharpness.value))} ms\nSpectral brightness / bandwidth setting: ${Math.round(Number(ids.brightness.value))}%\nTemporal irregularity / jitter setting: ${Math.round(Number(ids.regularity.value))}%\nRelative output loudness: ${Math.round(Number(ids.volume.value))}% of browser tool maximum\nStereo position / laterality simulation: ${ids.panVal.textContent}`;
+  }
+  function interpretationBlock(){
+    return `Interpretive note for clinician\nThe patient matched the perception to a ${descriptions[ids.pattern.value]} clicking/ticking sound rather than a continuous tonal ringing. Browser settings are psychoacoustic descriptors and should not be interpreted as calibrated audiometric values. If clinically indicated, compare this report with otoscopy, audiometry, tympanometry, medical history, and specialist assessment.`;
+  }
+  function technicalBlock(){
+    return `Technical context\nApplication: CITTSOM - Click/Tick Tinnitus Sound Matcher V-M&M02 Scientific\nAudio engine: Web Audio API, mobile unlock, tracked source-node cleanup\nCalibration status: Not calibrated for dB SPL/dB HL\nData storage: Standalone local browser session; report is shared only if user chooses to copy/send/download it\nBrowser/device string: ${navigator.userAgent}`;
+  }
+  function buildReportText(){
+    const now = new Date();
+    return `CITTSOM CLICK/TICK TINNITUS SOUND MATCHER REPORT\nClick/Tick Tinnitus Sound Matcher V-M&M02 Scientific\nGenerated: ${now.toLocaleString()}\n\n${patientBlock()}\n\n${redFlagBlock()}\n\n${soundBlock()}\n\n${interpretationBlock()}\n\nImportant safety statement\nThis output is not a diagnosis, treatment recommendation, or emergency triage decision. Clicking or pulsatile tinnitus-like perceptions may require clinical evaluation, especially when unilateral, pulse-synchronous, sudden, progressive, or associated with hearing loss, dizziness, ear pain, neurological symptoms, head/neck trauma, or ear pressure.\n\n${technicalBlock()}`;
+  }
+  function generateReport(showStatus=true){ ids.report.value = buildReportText(); if(showStatus) setStatus("Ready", "Structured report generated. Review red-flag items and calibration note before sharing."); }
+  function ensureReport(){ if(!ids.report.value.trim()) generateReport(false); return ids.report.value.trim(); }
+  async function copyReport(){
+    const text = ensureReport();
+    try{ await navigator.clipboard.writeText(text); ids.copyReportBtn.textContent = "Copied"; setTimeout(() => ids.copyReportBtn.textContent = "Copy", 1200); }
+    catch(e){ ids.report.focus(); ids.report.select(); setStatus("warn", "Browser blocked automatic copy. The report text is selected; copy it manually."); }
+  }
+  function downloadReport(){
+    const text = ensureReport();
+    const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0,19).replace(/[T:]/g,"-");
+    a.href = URL.createObjectURL(blob);
+    a.download = "CITTSOM_ClickTick_Report_" + stamp + ".txt";
+    document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); a.remove();
+  }
+  function printReport(){
+    const text = ensureReport().replace(/[&<>]/g, s => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[s]));
+    const win = window.open("", "_blank");
+    if(!win){ setStatus("warn", "Popup blocked. Use copy or download instead."); return; }
+    win.document.write("<!DOCTYPE html><html><head><title>CITTSOM Report</title><style>body{font-family:Arial,sans-serif;padding:24px;line-height:1.45}pre{white-space:pre-wrap;font-family:Menlo,Consolas,monospace;font-size:12px}</style></head><body><pre>" + text + "</pre></body></html>");
+    win.document.close(); win.focus(); win.print();
+  }
+  function sendWhatsApp(){ window.open("https://wa.me/?text=" + encodeURIComponent(ensureReport()), "_blank"); }
+  function sendIMessage(){
+    const isiOSLike = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+    window.location.href = "sms:" + (isiOSLike ? "&" : "?") + "body=" + encodeURIComponent(ensureReport());
+  }
+
+  function draw(){
+    const canvas = ids.scope;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = "#05090e"; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = "#1d2a3b"; ctx.lineWidth = 1;
+    for(let x=0;x<=w;x+=98){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+    for(let y=0;y<=h;y+=55){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+    ctx.fillStyle = "#7f90a2"; ctx.font = "12px Arial";
+    ctx.fillText("Time window: recent clicks move right → left", 16, 21);
+    ctx.fillText("Envelope height ≈ relative click energy | vertical tint position ≈ spectral center", 16, h - 14);
+    const now = performance.now();
+    visualEvents = visualEvents.filter(e => now - e.t < 5200);
+    ctx.strokeStyle = "#7cc4ff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, h/2);
+    for(let x=0;x<w;x++){
+      let y = h/2;
+      for(const ev of visualEvents){
+        const age = now - ev.t;
+        const pos = w - (age/5200) * w;
+        const dist = Math.abs(x - pos);
+        const width = Math.max(3, ev.sharp / 2.8);
+        const amp = Math.exp(-dist / width) * ev.amp * 90;
+        y -= amp * Math.sin(dist * .72);
+      }
+      ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    for(const ev of visualEvents){
+      const age = now - ev.t;
+      const x = w - (age/5200)*w;
+      if(x < 0 || x > w) continue;
+      const freqNorm = Math.min(1, Math.max(0, (ev.pitch - 125) / (8000 - 125)));
+      const y = h - 40 - freqNorm * (h - 85);
+      ctx.fillStyle = "rgba(166,227,255,.88)";
+      ctx.beginPath(); ctx.arc(x, y, 4 + ev.amp*5, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "rgba(124,196,255,.35)"; ctx.beginPath(); ctx.moveTo(x,h/2); ctx.lineTo(x,y); ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function handleTap(event, handler){
+    const now = Date.now();
+    if(now - lastTap < 240) return;
+    lastTap = now;
+    if(event && event.cancelable) event.preventDefault();
+    handler();
+  }
+  function bindMobileTap(el, handler){
+    if(!el) return;
+    el.addEventListener("touchstart", (e) => { if(e.cancelable) e.preventDefault(); }, {passive:false});
+    el.addEventListener("touchend", (e) => handleTap(e, handler), {passive:false});
+    el.addEventListener("pointerup", (e) => handleTap(e, handler), {passive:false});
+    el.addEventListener("click", (e) => handleTap(e, handler), {passive:false});
+  }
+
+  bindMobileTap(ids.startBtn, start);
+  bindMobileTap(ids.stopBtn, () => stop(true));
+  bindMobileTap(ids.testBtn, singleTestClick);
+  ids.reportBtn.addEventListener("click", () => generateReport(true));
+  ids.copyReportBtn.addEventListener("click", copyReport);
+  ids.downloadReportBtn.addEventListener("click", downloadReport);
+  ids.printReportBtn.addEventListener("click", printReport);
+  ids.whatsappBtn.addEventListener("click", sendWhatsApp);
+  ids.imessageBtn.addEventListener("click", sendIMessage);
+
+  document.querySelectorAll(".pattern-btn").forEach(btn => {
+    bindMobileTap(btn, () => startPattern(btn.dataset.pattern));
+    btn.addEventListener("keydown", (event) => {
+      if(event.key === "Enter" || event.key === " "){
+        event.preventDefault(); startPattern(btn.dataset.pattern);
+      }
+    });
+  });
+
+  ["rate","pitch","sharpness","volume","regularity","brightness","pan","loudnessVAS","annoyanceVAS","pattern"].forEach(id => {
+    ids[id].addEventListener("input", updateLabels);
+    ids[id].addEventListener("change", updateLabels);
+  });
+  ["patientInitials","patientAge","patientSex","patientContact","onsetDate","durationText","affectedSide","tinnitusCourse","pulseSync","deviceUsed","associatedSymptoms"].forEach(id => {
+    ids[id].addEventListener("input", updateLabels);
+    ids[id].addEventListener("change", updateLabels);
+  });
+  document.querySelectorAll(".redflag").forEach(x => x.addEventListener("change", updateLabels));
+  document.addEventListener("visibilitychange", () => { if(document.hidden) stop(false); });
+  window.addEventListener("pagehide", () => stop(false));
+
+  // Make initial output easier to hear on phone speakers.
+  if(Number(ids.volume.value) < 45){ ids.volume.value = 45; }
+  setStatus("Ready", "Tap any Click to Play card. This version uses a rebuilt mobile Web Audio engine with tracked node cleanup, so each new selection stops the previous sound first.");
+  updateLabels();
+  draw();
+})();
+</script>
+</body>
+</html>
